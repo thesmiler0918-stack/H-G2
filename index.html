@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>H ♥ G — Eu te amo</title>
+  <style>
+    :root{--bg:#0f0521;--accent:#ff6b9a;--soft:#ffd6e0}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+    body{background:linear-gradient(180deg,#0f0521 0%, #2a0830 60%);overflow:hidden;color:white}
+
+    .stage{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:5;pointer-events:none}
+    .title{font-size:clamp(28px,6vw,64px);letter-spacing:6px;text-align:center;margin:0}
+    .subtitle{margin-top:8px;font-size:18px;opacity:0.9}
+
+    .controls{position:fixed;right:18px;bottom:18px;background:rgba(255,255,255,0.06);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:12px;display:flex;gap:8px;align-items:center;z-index:20}
+    .btn{cursor:pointer;padding:6px 10px;border-radius:8px;border:0;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));color:#fff;font-weight:600}
+
+    .love-msg{position:absolute;pointer-events:none;font-weight:700;font-size:20px;color:var(--accent);text-shadow:0 4px 18px rgba(0,0,0,0.6);transform:translate(-50%,-50%);animation:pop 700ms ease forwards}
+    @keyframes pop{0%{opacity:0;transform:translate(-50%,-40%) scale(0.6)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{transform:translate(-50%,-50%) scale(1)} }
+
+    .falling{position:fixed;top:-120px;left:50%;will-change:transform,opacity;z-index:2;pointer-events:none;font-size:26px;text-shadow:0 6px 18px rgba(0,0,0,0.45)}
+    .initial{font-size:36px;font-weight:900;color:var(--soft);}
+
+    @media (max-width:480px){.title{font-size:28px}.initial{font-size:30px}}
+    .overlay{position:fixed;inset:0;z-index:1}
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="stage">
+    <h1 class="title">H <span style="color:var(--accent)">♥</span> G</h1>
+    <div class="subtitle">TE AMO KUROMI</div>
+  </div>
+
+  <audio id="audio" loop>
+    <source src="No. 1 Party Anthem(M4A_128K).mp3">
+    Seu navegador não suporta áudio embutido. Coloque um arquivo 'assets/artem.mp3' ou atualize o atributo src.
+  </audio>
+
+  <script>
+    const initials = ['H','G'];
+    const heart = '❤';
+    const fallFrequencyMs = 350;
+    const maxSize = 56;
+    const minSize = 20;
+
+    const overlay = document.getElementById('overlay');
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const muteBtn = document.getElementById('muteBtn');
+
+    let fallingInterval;
+
+    function randomBetween(a,b){return Math.random()*(b-a)+a}
+
+    function createFalling(){
+      const el = document.createElement('div');
+      el.className = 'falling';
+      if(Math.random() < 0.56){
+        el.textContent = heart;
+      } else {
+        el.innerHTML = `<span class="initial">${initials[Math.floor(Math.random()*initials.length)]}</span>`;
+      }
+
+      const size = Math.floor(randomBetween(minSize,maxSize));
+      el.style.fontSize = size + 'px';
+
+      const x = Math.floor(Math.random() * (window.innerWidth - 60)) + 30;
+      el.style.left = x + 'px';
+
+      overlay.appendChild(el);
+
+      const duration = randomBetween(4000,12000);
+      const rotate = randomBetween(-45,45);
+      el.animate([
+        {transform:`translateY(-120px) rotate(${rotate}deg)`, opacity:1},
+        {transform:`translateY(${window.innerHeight + 120}px) rotate(${rotate+90}deg)`, opacity:0.02}
+      ],{duration, easing:'linear'}).onfinish = () => el.remove();
+    }
+
+    function startFalling(){
+      if(fallingInterval) return;
+      createFalling();
+      fallingInterval = setInterval(createFalling, fallFrequencyMs);
+    }
+    function stopFalling(){
+      clearInterval(fallingInterval); fallingInterval = null;
+    }
+
+    window.addEventListener('load', () => {
+      startFalling();
+      audio.play().catch(()=>{});
+    });
+
+    document.addEventListener('click', (e) => {
+      const m = document.createElement('div');
+      m.className = 'love-msg';
+      m.textContent = 'Eu te amo';
+      m.style.left = e.clientX + 'px';
+      m.style.top = e.clientY + 'px';
+      document.body.appendChild(m);
+
+      m.animate([
+        {transform:'translate(-50%,-50%) scale(0.9)', opacity:1},
+        {transform:'translate(-50%,-120%) scale(1.1)', opacity:0}
+      ],{duration:900,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish = () => m.remove();
+
+      if(audio.paused){
+        audio.play().catch(()=>{});
+      }
+    });
+
+    playBtn.addEventListener('click', ()=>{audio.play().catch(()=>{});});
+    pauseBtn.addEventListener('click', ()=>{audio.pause();});
+    muteBtn.addEventListener('click', ()=>{audio.muted = !audio.muted; muteBtn.textContent = audio.muted ? '🔇 Mudo' : '🔈 Som';});
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ stopFalling(); } else { startFalling(); }});
+  </script>
+</body>
+</html>
+body>
+</html>
+ript>
+</body>
+</html>
+body>
+</html>
+ml>
+l>
+ml>
+'click', ()=>{audio.muted = !audio.muted; muteBtn.textContent = audio.muted ? '🔇 Mudo' : '🔈 Som';});
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ stopFalling(); } else { startFalling(); }});
+  </script>
+</body>
+</html>
+body>
+</html>
+ript>
+</body>
+</html>
+body>
+</html>
+ml>
+l>
+ml>
+e', ()=>{ if(document.hidden){ stopFalling(); } else { startFalling(); }});
+  </script>
+</body>
+</html>
+body>
+</html>
+ript>
+</body>
+</html>
+body>
+</html>
+ml>
+l>
+ml>
+<audio controls>
+  <source src="No. 1 Party Anthem(M4A_128K).mp3" type="No. 1 Party Anthem(M4A_128K).mp3">
+  <source src="No. 1 Party Anthem(M4A_128K).mp3" type="No. 1 Party Anthem(M4A_128K).mp3">
+Your browser does not support the audio element.
+</audio>
+https://on.soundcloud.com/LeBXOpHuCVG926rPlH
+loud.com/LeBXOpHuCVG926rPlH
+
